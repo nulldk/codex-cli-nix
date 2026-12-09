@@ -16,7 +16,7 @@
 }:
 
 let
-  version = "0.174.0";
+  version = "0.175.0";
 
   platformMap = {
     "aarch64-darwin" = "aarch64-apple-darwin";
@@ -36,17 +36,17 @@ let
   nodePlatform = nodePlatformMap.${stdenv.hostPlatform.system} or null;
 
   nativeHashes = {
-    "aarch64-apple-darwin" = "1l12na5hblqynf1jnmnbn63slga1k9ylpjig573zzjig38hyr6hj";
-    "x86_64-apple-darwin" = "0z4msm2xll9arj0vnm7v6fikcfhrvasz52pcc7ynn7npb4n92lma";
-    "x86_64-unknown-linux-musl" = "18dcakdfdmpqw63dvl3w4vdsmmxi2pga7m7pskj2ri790hr4097p";
-    "aarch64-unknown-linux-musl" = "0pr7f7ircvxdmpqyf18q92kspvzs8ini4y6vmkq7zgmsv9r1d78f";
+    "aarch64-apple-darwin" = "0g9w4qxjd8afdkypvj3s79130ks9yk8fs0wby85qd3h7wbw70r95";
+    "x86_64-apple-darwin" = "0mik3q1vh8fglgpdfz2kbpi9vcjjcvs04kfab2s4zc3jqh4l4rrm";
+    "x86_64-unknown-linux-musl" = "0hlw562c3i031zpvvzqa8w245han5kn6nnpflzx949qa9w5i3lly";
+    "aarch64-unknown-linux-musl" = "1b8vw64dqfayrk0zf1ycrcdwizy0knhqdzh4dqrv8p13msc318n0";
   };
 
   nodeOptionalDepHashes = {
-    "darwin-arm64" = "0hy5634zxiqq1vsr7s0750fg22wh313nsbjbkjgf24hb45xvd8g5";
-    "darwin-x64" = "0jqs1zz4n77jhk1rdqj6qjy8kbr6pyvbli09hfc2ya1bbj2knky8";
-    "linux-x64" = "0llhn9pw7j1s0nfwhbjq547vphz3vwh32wgwwj9pldvc68aqwp4f";
-    "linux-arm64" = "1wml6h2yzwdwfa35z6y6jk386260k21hvq6s8svq3n3a4a3kc7pk";
+    "darwin-arm64" = "1gk02fayxhvpxpakqkhqvc9a7w6d4slwvxmvxpw3paxvp4bjvfcf";
+    "darwin-x64" = "15glf3gd1ab9qi5qrgskp2jq09aflw2x0bw8mnsv3wh88hzwqpnv";
+    "linux-x64" = "1rycdz8mgpdyas999dp23r7y3y4gb7b2i8dp5fzzfdz6k8lf4d7d";
+    "linux-arm64" = "08vl4685y0x6hr0ifgn2qhaanv7ybh7wjizmjpd64gciayi6ikbs";
   };
 
   nativeBinaryUrl = "https://github.com/openai/codex/releases/download/rust-v${version}/codex-${platform}.tar.gz";
@@ -61,7 +61,7 @@ let
   npmTarball = if runtime == "node" then
     fetchurl {
       url = "https://registry.npmjs.org/@openai/codex/-/codex-${version}.tgz";
-      sha256 = "0ky112amcrkvrrg7fsk51l01mb5k0qx8i66n9n35f58f0r4skikf";
+      sha256 = "055r85x7ylhg4ax6390yr3q6z0j5yxmwkw42kny3l9vwqqvryln3";
     }
   else null;
 
